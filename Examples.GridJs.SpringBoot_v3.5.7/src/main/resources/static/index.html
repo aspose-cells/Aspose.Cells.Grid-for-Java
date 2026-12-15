@@ -11,12 +11,18 @@
           href="https://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css"/>
     <!-- JSZip (required for export) -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.6.0/jszip.min.js"></script>
-    <!-- GridJs Spreadsheet UI -->
+    <!-- GridJs Spreadsheet UI (local dev build, built from x-spreadsheet src/) 
+    <link rel="stylesheet" href="./xspreadsheet.css"/>
+    <script src="./xspreadsheet.js"></script>
+-->
+    <!-- CDN release version   -->
     <link rel="stylesheet"
           href="https://unpkg.com/gridjs-spreadsheet/xspreadsheet.css"/>
-    <script src="https://unpkg.com/gridjs-spreadsheet/xspreadsheet.js"></script> 
+    <script src="https://unpkg.com/gridjs-spreadsheet/xspreadsheet.js"></script>
+
+ 
     <!-- Demo specific script -->
-    <script src="./gridjs-demo.js"></script>
+    <script src="./gridjs-demo.js?v=20261211"></script>
     
     <style>
         body {font-family: Arial, sans-serif; margin: 20px;}
@@ -28,7 +34,7 @@
 <!-- Container for the GridJs UI -->
 <div id="gridjs-demo-uid"></div>
 <!-- Simple UI to pick a file from the server -->
-<div style="margin-top:20px;">
+<div style="margin-top:20px;" id="loadbtndiv">
     <label for="filename">Spreadsheet file (in server folder): </label>
     <input type="text" id="filename" value="Sample.xlsx"/>
     <button id="loadBtn">Load Spreadsheet</button>

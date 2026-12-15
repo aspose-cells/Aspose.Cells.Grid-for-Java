@@ -3,11 +3,13 @@
  * GridJs Demo – client side logic.
  * Loads a workbook from the server, displays it, and enables server‑side updates.
  */
+// will hold the x_spreadsheet instance
+let xs; 
 $(function () {
     // -------------------------------------------------------------
     // 1. Define URLs used by the demo
     // -------------------------------------------------------------
-    const queryJsonUrl = "/GridJs/LoadSpreadsheet";
+    const queryJsonUrl = "/GridJs/DetailStreamJsonWithUid";
     const updateUrl = "/GridJs/UpdateCell";
     const fileDownloadUrl = "/GridJs/Download";
     const oleDownloadUrl = "/GridJs/Ole";
@@ -18,7 +20,7 @@ $(function () {
     // -------------------------------------------------------------
     // 2. Global GridJs instance placeholder
     // -------------------------------------------------------------
-    let xs; // will hold the x_spreadsheet instance
+    
     // -------------------------------------------------------------
     // 3. Helper to generate a UUID (used as unique session id)
     // -------------------------------------------------------------
@@ -29,30 +31,50 @@ $(function () {
         );
     }
     // -------------------------------------------------------------
-    // 4. Load Spreadsheet button click handler
+    // 4. Load Spreadsheet button click handler (also used by /GridJs/Uidtml redirect)
     // -------------------------------------------------------------
-    $("#loadBtn").on("click", function () {
+    function getQueryVariable(variable) {
+        const query = window.location.search.substring(1);
+        const vars = query.split('&');
+        for (let i = 0; i < vars.length; i++) {
+            const pair = vars[i].split('=');
+            if (pair[0] == variable) return decodeURIComponent(pair[1]);
+        }
+        return null;
+    }
+    function loadSpreadsheet() {
+		$("#loadbtndiv").hide(); 
         const filename = $("#filename").val().trim();
         if (!filename) {
             alert("Please enter a file name.");
             return;
         }
-        const uid = generateUUID(); // unique identifier for this session
+        // /GridJs/Uidtml passes a deterministic uid so SSRM registrations match;
+        // the plain Load button generates a fresh one per session.
+        const uid = getQueryVariable("uid") || generateUUID();
         // Build request URL with query parameters
-        const requestUrl = `${queryJsonUrl}?filename=${encodeURIComponent(filename)}&uid=${uid}`;
+        const requestUrl = `${queryJsonUrl}?filename=${encodeURIComponent(filename)}&uid=${uid}&locale=en`;
         // ---------------------------------------------------------
-        // 5. AJAX request to obtain the JSON representation of the workbook
+        // 5. AJAX request to obtain the JSON envelope of the workbook
         // ---------------------------------------------------------
         $.ajax({
             url: requestUrl,
             method: "GET",
-            dataType: "text", // server returns plain text JSON
+            dataType: "text", // server returns gzip encoded JSON, decoded by the browser
             success: function (responseJsonString) {
                 const jsondata = JSON.parse(responseJsonString);
                 const option = {
                     updateMode: 'server',
                     updateUrl: updateUrl,
-                    local: 'en' // UI language
+                    local: 'en', // UI language
+                    // Demo route is /GridJs, so override the client defaults (/GridJs2/...).
+                    ssrm: {
+                        initUrl: '/GridJs/SsrmInit',
+                        blockUrl: '/GridJs/SsrmBlock',
+                        bundleUrl: '/GridJs/SsrmBundle',
+                        statusUrl: '/GridJs/SsrmGenerationStatus',
+                        searchUrl: '/GridJs/SsrmSearch',
+                    }
                 };
                 loadWithOption(jsondata, option, uid);
             },
@@ -61,19 +83,27 @@ $(function () {
                 alert("Error loading file: " + err);
             }
         });
-    });
+    }
+    $("#loadBtn").on("click", loadSpreadsheet);
+    // Auto-load when arriving from /GridJs/Uidtml
+    const autoFile = getQueryVariable("file");
+    if (autoFile) {
+        $("#filename").val(autoFile);
+        loadSpreadsheet();
+    }
     // -------------------------------------------------------------
     // 6. Function that creates the GridJs UI and binds all URLs
     // -------------------------------------------------------------
     function loadWithOption(jsondata, option, uniqueId) {
         // Clear any previous instance
         $('#gridjs-demo-uid').empty();
-        const sheets = jsondata.data;
+        // Pass the whole envelope so SSRM sheets keep their ssrm markers
+        // and the embedded init payload (uniqueid/actname/data[]).
         const filename = jsondata.filename;
         const activeSheetName = jsondata.actname;
         // Initialise the GridJs UI
         xs = x_spreadsheet('#gridjs-demo-uid', option)
-            .loadData(sheets,activeSheetName)
+            .loadData(jsondata, activeSheetName)
             .updateCellError((msg) => console.error(msg));
         // Hide sheet tabs if server says not to show them
         if (!jsondata.showtabs) {

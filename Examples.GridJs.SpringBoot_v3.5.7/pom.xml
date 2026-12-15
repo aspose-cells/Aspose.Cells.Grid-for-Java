@@ -11,7 +11,7 @@
 	</parent>
 	<groupId>com.example</groupId>
 	<artifactId>gridjs-demo-springboot-v3</artifactId>
-	<version>26.6</version>
+	<version>26.12</version>
 	<name>gridjs-demo</name>
 	<description>Demo project for gridjs using Spring Boot v3</description>
 	<url/>
@@ -45,15 +45,22 @@
     <dependency>
         <groupId>com.aspose</groupId>
         <artifactId>aspose-cells</artifactId>
-        <version>26.6</version>
-    </dependency>  
-    <!-- Aspose.Cells GridJs extension -->
-      <dependency>
-        <groupId>com.aspose</groupId>
-        <artifactId>aspose-cells</artifactId>
-        <classifier>gridjs</classifier>
-        <version>26.6</version>
+        <version>26.12</version>
     </dependency> 
+    <dependency>  
+  			<groupId>com.aspose</groupId>  
+ 			<artifactId>aspose-cells</artifactId>  
+ 			<version>26.12</version> 
+ 			<classifier>gridjs</classifier>  
+ 	    </dependency>  
+    <!-- Aspose.Cells GridJs extension (local jar) 
+    <dependency>
+        <groupId>com.aspose</groupId>
+        <artifactId>aspose-gridjs</artifactId>
+        <version>26.11.2</version>
+        <scope>system</scope>
+        <systemPath>${project.basedir}/src/main/resources/lib/aspose-gridjs-26.11.2.final.jar</systemPath>
+    </dependency>-->
     <!-- Gson for JSON handling -->
     <dependency>
         <groupId>com.google.code.gson</groupId>
@@ -73,6 +80,14 @@
 			<plugin>
 				<groupId>org.springframework.boot</groupId>
 				<artifactId>spring-boot-maven-plugin</artifactId>
+				<configuration>
+					<includes>
+						<include>
+							<groupId>com.aspose</groupId>
+							<artifactId>aspose-gridjs</artifactId>
+						</include>
+					</includes>
+				</configuration>
 			</plugin>
 		</plugins>
 	</build>
