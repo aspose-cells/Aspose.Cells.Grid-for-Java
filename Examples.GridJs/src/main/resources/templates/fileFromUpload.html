@@ -72,10 +72,7 @@ html, body {
 
     <script>
       
-        function vtrace() {
-            let stack = (new Error()).stack
-            console.log(stack);
-        }
+ 
 
        
         
@@ -166,7 +163,7 @@ html, body {
             const imagecopyurl = "/GridJs2/CopyImage";        // x.spreadsheet.locale('zh-cn');
             const lazyLoadingUrl = "/GridJs2/LazyLoadingStreamJson";
 			const activeSheetName = jsondata.actname;
-            xs = x_spreadsheet('#gridjs-demo-uid', option).loadData(sheets,activeSheetName).change((cdata) => {
+            xs = x_spreadsheet('#gridjs-demo-uid', option).loadData(jsondata,activeSheetName).change((cdata) => {
                 console.log(cdata);
                 console.log(xs.validate());
             }
@@ -240,13 +237,5 @@ html, body {
 
     </script>
 
-    <div style="display: none;z-index: 999;">
-        <div title='text highlight' id="textselectform">
-            <div>
-                <textarea id='textselect' name='textselect' rows='4' cols='50'>
-          </textarea>
-            </div>
-        </div>'
-    </div>
 </body>
 </html>

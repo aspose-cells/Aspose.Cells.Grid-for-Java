@@ -118,75 +118,7 @@ public class GridJs2Controller extends GridJsControllerBase{
 			}
     }
     
-    @PostMapping("/LazyLoadingStreamJson")
-    public void lazyLoadingStreamJson(
-            @RequestParam(value = "name", required = false) String sheetName,
-            @RequestParam(value = "uid", required = false) String uid,
-            HttpServletResponse response) throws IOException {
-
-
-         super.lazyLoadingStreamJson(sheetName,uid,response);
-
-    }
-    
-    @PostMapping("/UpdateCell")
-    public ResponseEntity<String> updateCell(HttpServletRequest request) {
-		try {
-        return super.updateCell(request);
-    	}catch(Exception e)
-    	{
-    		e.printStackTrace();
-    		return null;
-		}
-	}
-	
-	@PostMapping("/AddImage")
-    public ResponseEntity<String> addImage(
-            @RequestParam(value = "image", required = false) MultipartFile file,
-			@RequestParam("uid") String uid, 
-			@RequestParam("p") String p,
-			@RequestParam(value = "control", required = false) String isControl) {
-						
-    	 return super.addImage(file,uid,p,isControl);
-	}
-
-    @PostMapping("/CopyImage")
-    public ResponseEntity<String> copyImage(HttpServletRequest request) {
-    	 return super.copyImage(request);
-    }
-
-
-    @PostMapping("/AddImageByURL")
-    public ResponseEntity<String> addImageByUrl(HttpServletRequest request) {
-  		 return super.addImageByUrl(request);
-    }
-    
-    @GetMapping("/Image")
-    public ResponseEntity<InputStreamResource> getImage(HttpServletRequest request) {
-    	 return super.getImage(request);
-    }
-    
-    
-    @GetMapping("/ImageUrl")
-    public ResponseEntity<String> getImageUrl(@RequestParam String id, @RequestParam String uid) {
-      return super.getImageUrl(id, uid);
-        }
-
-    @GetMapping("/Ole")
-    public ResponseEntity<?> getOle(HttpServletRequest request) {
-       return super.getOle(request);
-    }
-    
-    @GetMapping("/GetFile")
-    public ResponseEntity<?> getFile(@RequestParam("id") String id) {
-        return super.getFile(id);
-    }
-    
-    @PostMapping("/Download")
-	public ResponseEntity<String> download(HttpServletRequest request) {
-		 return super.download(request);
-	}
-
+ 
 
 
 
