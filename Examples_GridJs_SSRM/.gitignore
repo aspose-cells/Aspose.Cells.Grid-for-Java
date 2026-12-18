@@ -1,0 +1,10 @@
+.m2/
+target/
+grid_cache/
+workbooks/
+upload/
+*.log
+
+# Local Aspose license files, any name, never commit.
+*.lic
+license
