@@ -9,12 +9,14 @@ Aspose.Cells.Grid for Java is powered by Aspose.Cells APIs and provides GUI-base
 
 Directory | Description
 --------- | -----------
-[Examples.GridJs.Simple](Examples.GridJs.Simple) | A Java example demonstrating how to build an online spreadsheet editor using Aspose.GridJs with simple and tiny code.
-[Examples.GridJs.SpringBoot_v3.5.7](Examples.GridJs.SpringBoot_v3.5.7) | A Java example demonstrating how to build an online spreadsheet editor using Aspose.GridJs using spring boot v3.5.
-[Examples.GridJs.AIChat](Examples.GridJs.AIChat) | A Spring Boot example with GridJS AI Chat, workbook tool calls, and image questions.
-[Examples.GridJs](Examples.GridJs) | A Java example demonstrating how to build an online spreadsheet editor using Aspose.GridJs with  more features.
-[Examples.GridJs.Collabrative](Examples.GridJs.Collabrative) | A Java example demonstrating how to build an online collaborative spreadsheet editor using Aspose.GridJs.
-[Examples.GridWeb](Examples.GridWeb) | A collection of Java examples that help you learn and explore Aspose.GridWeb features.
+[Examples_GridJs_Simple](Examples_GridJs_Simple) | A Java example demonstrating how to build an online spreadsheet editor using Aspose.GridJs with simple and tiny code.
+[Examples_GridJs_SpringBoot_v3](Examples_GridJs_SpringBoot_v3) | A Java example demonstrating how to build an online spreadsheet editor using Aspose.GridJs using spring boot v3.5.
+[Examples_GridJs_AIChat](Examples_GridJs_AIChat) | A Spring Boot example with GridJS AI Chat, workbook tool calls, and image questions.
+[Examples_GridJs_SSRM](Examples_GridJs_SSRM) | A Spring Boot example that serves a 20,000 row workbook with GridJS Server Side Row Model: gzip row blocks, a lazily mounted drawing bundle and the five SSRM endpoints.
+[Examples_GridJs_Redaction](Examples_GridJs_Redaction) | A Spring Boot example that redacts workbook content before it reaches the browser.
+[Examples_GridJs](Examples_GridJs) | A Java example demonstrating how to build an online spreadsheet editor using Aspose.GridJs with  more features.
+[Examples_GridJs_Collabrative](Examples_GridJs_Collabrative) | A Java example demonstrating how to build an online collaborative spreadsheet editor using Aspose.GridJs.
+[Examples_GridWeb](Examples_GridWeb) | A collection of Java examples that help you learn and explore Aspose.GridWeb features.
 
 
 <p align="center">

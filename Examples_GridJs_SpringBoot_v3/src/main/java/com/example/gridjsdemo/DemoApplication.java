@@ -4,7 +4,11 @@ import org.springframework.boot.SpringApplication;
 
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.annotation.ComponentScan;
-@ComponentScan(basePackages = { "com.example.gridjsdemo", "com.aspose.gridjs" })
+import org.springframework.context.annotation.FilterType;
+import com.aspose.gridjs.GridJsService;
+
+@ComponentScan(basePackages = { "com.example.gridjsdemo", "com.aspose.gridjs" } )
+   // ,excludeFilters = @ComponentScan.Filter(type = FilterType.ASSIGNABLE_TYPE, classes = GridJsService.class))
 @SpringBootApplication
 public class DemoApplication {
 
